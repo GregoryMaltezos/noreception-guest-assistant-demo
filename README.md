@@ -20,17 +20,17 @@ The published demo is intentionally synthetic. It is not presented as a producti
 
 ```mermaid
 flowchart TD
-  QR[Property QR link] --> Route[Next.js /p/[propertyId]]
-  Route --> Registry[Client registry]
-  Registry --> Config[Demo property configuration]
-  Route --> Template{Page template}
+  QR["Property QR link"] --> Route["Next.js dynamic route /p/[propertyId]"]
+  Route --> Registry["Client registry"]
+  Registry --> Config["Demo property configuration"]
+  Route --> Template{"Page template"}
   Config --> Template
-  Template --> Assistant[Assistant chat hook]
-  Assistant --> Matching[Matching + conversation context]
-  Assistant --> Recommendations[Recommendation engine]
-  Assistant --> Weather[Optional weather module]
-  Template --> Shared[Shared UI + contact/emergency helpers]
-  Shared --> Analytics[Optional internal analytics endpoint]
+  Template --> Assistant["Assistant chat hook"]
+  Assistant --> Matching["Matching + conversation context"]
+  Assistant --> Recommendations["Recommendation engine"]
+  Assistant --> Weather["Optional weather module"]
+  Template --> Shared["Shared UI + contact/emergency helpers"]
+  Shared --> Analytics["Optional internal analytics endpoint"]
 ```
 
 The central design boundary is: `Templates` decide how a page renders, `Clients` provide property data, and `Modules` implement reusable behavior. Adding a new property should primarily add configuration and data rather than duplicate page components.
@@ -47,13 +47,22 @@ The central design boundary is: `Templates` decide how a page renders, `Clients`
 
 ```bash
 npm install
-copy .env.example .env.local
 npm run dev
 ```
+
+The optional `.env.example` can be copied to `.env.local` with your platform's file-copy tool before starting the server.
 
 Open `http://localhost:3000/p/demo-hotel`.
 
 The demo does not require API credentials. Live weather is disabled in the synthetic configuration. The optional analytics webhook is configured only through `INTERNAL_ANALYTICS_WEBHOOK_URL` and is omitted by default.
+
+## Screenshots
+
+The screenshots below show the synthetic `/p/demo-hotel` property used in this repository:
+
+![Desktop guest assistant view](docs/screenshots/demo-hotel-desktop.png)
+
+![Full-page guest assistant view](docs/screenshots/demo-hotel-full-page.png)
 
 ## Asset and dependency provenance
 
@@ -65,7 +74,7 @@ Run the available checks:
 
 ```bash
 npm run lint
-npm run build
+npm run build -- --webpack
 ```
 
 The checks above were run against this copy. No automated test suite was present in the source project, so no test coverage claim is made.
